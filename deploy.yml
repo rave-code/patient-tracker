@@ -1,0 +1,26 @@
+- name: Deploy patient-tracker
+  hosts: localhost
+  connection: local
+  become: true
+  tasks:
+    - name: Download Docker install script
+      ansible.builtin.get_url:
+        url: https://get.docker.com
+        dest: /tmp/get-docker.sh
+        mode: "0755"
+
+    - name: Install Docker if missing
+      ansible.builtin.command: sh /tmp/get-docker.sh
+      args:
+        creates: /usr/bin/docker
+
+    - name: Add debian user to docker group
+      ansible.builtin.user:
+        name: debian
+        groups: docker
+        append: true
+
+    - name: Start the application
+      ansible.builtin.command: docker compose up -d --build
+      args:
+        chdir: "{{ playbook_dir }}"

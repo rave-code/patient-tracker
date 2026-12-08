@@ -1,0 +1,17 @@
+apiVersion: 1
+
+datasources:
+  - name: grafana-postgresql-datasource
+    uid: fg3ticxk04ni8c
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: db:5432
+    user: patient
+    isDefault: true
+    jsonData:
+      database: patientdb
+      sslmode: disable
+      timescaledb: true
+      postgresVersion: 1600
+    secureJsonData:
+      password: $DB_PASSWORD

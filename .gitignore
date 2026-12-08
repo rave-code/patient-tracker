@@ -1,1 +1,10 @@
 .env
+.env
+*.tfstate*
+*.tfvars
+.terraform/
+
+.env
+*.tfstate*
+*.tfvars
+.terraform/
